@@ -211,7 +211,7 @@
           '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>" +
           '<div class="admin-item-info">' +
             "<b>" + esc(p.name) + (p.placeholder ? '<span class="demo-flag">تجريبي</span>' : "") + "</b>" +
-            "<small>" + esc(p.cat) + " — " + esc(p.url) + "</small>" +
+            "<small>" + esc(p.cat) + " · <a class=\"admin-url\" href=\"" + esc(p.url) + "\" target=\"_blank\" rel=\"sponsored noopener\">رابط أمازون</a></small>" +
           "</div>" +
           '<div class="admin-item-actions">' +
             '<button class="icon-btn" data-act="up" title="طلّع" ' + (i === 0 ? "disabled" : "") + ">" + iconSVG("up") + "</button>" +
