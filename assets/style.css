@@ -132,8 +132,8 @@ a { color: var(--royal); text-decoration: none; }
   position: relative; display: inline-block; color: var(--yellow);
 }
 .hero-copy .hl::after {
-  content: ""; position: absolute; inset-inline: 0; bottom: 5px; height: 13px;
-  background: rgba(255, 201, 60, 0.45); border-radius: 7px; z-index: -1;
+  content: ""; position: absolute; inset-inline: 6px; bottom: -7px; height: 7px;
+  background: var(--yellow); border-radius: 4px; opacity: 0.9;
 }
 .hero-copy p { font-size: 1.08rem; color: #C9D9F2; max-width: 56ch; margin-bottom: 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
