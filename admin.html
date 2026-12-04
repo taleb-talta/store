@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | متجر طالب تالتة</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E56C8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-body">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><rect x="4" y="6" width="40" height="36" rx="10" fill="#1E56C8"/><path d="M14 18.5h20M14 24h20M14 29.5h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="35" cy="33" r="8" fill="#FFC93C" stroke="#0A1B33" stroke-width="2.4"/><path d="M32.5 33.5l2 2 3.5-4" stroke="#0A1B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>لوحة تحكم المتجر</strong>
+        <small>متجر طالب تالتة</small>
+      </span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" target="_blank" rel="noopener">عاين المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main class="admin-main container">
+
+  <div class="admin-head">
+    <h1>لوحة التحكم</h1>
+    <p>ضيف وعدّل ورتّب منتجات المتجر من هنا — التعديلات بتتنشر على الموقع نفسه، من غير ما تلمس أي كود.</p>
+  </div>
+
+  <!-- إعداد التوكن -->
+  <section class="panel" id="tokenPanel">
+    <h2><span data-icon="key"></span> الربط مع GitHub (مرة واحدة بس)</h2>
+    <p class="panel-sub">المنتجات متخزنة في ملف على GitHub، وعشان اللوحة تحفظ تعديلاتك لكل الزوار، محتاجة "توكن" (مفتاح وصول) تدخله مرة واحدة. بيتخزن في متصفحك بس، ومبيتبعتش لأي حد غير GitHub.</p>
+    <ol class="steps-list">
+      <li>افتح صفحة إنشاء التوكن من هنا: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (هيطلب منك تسجيل دخول GitHub لو مش مسجل).</li>
+      <li>في خانة <b>Token name</b> اكتب أي اسم، مثلًا <span class="inline-code">taleb-talta-store</span>.</li>
+      <li>في <b>Expiration</b> اختار المدة اللي تعجبك (سنة اختيار كويس).</li>
+      <li>في <b>Repository access</b> اختار <b>Only select repositories</b> ومن القايمة اختار <span class="inline-code">taleb-talta/store</span>.</li>
+      <li>افتح <b>Permissions</b> ← <b>Repository permissions</b> ← وعند <b>Contents</b> اختار <b>Read and write</b>.</li>
+      <li>دوس <b>Generate token</b> تحت، وانسخ التوكن اللي هيظهر (بيبدأ بـ <span class="inline-code">github_pat_</span>) والصقه تحت.</li>
+    </ol>
+    <div class="token-row">
+      <input type="password" id="tokenInput" placeholder="الصق التوكن هنا…" dir="ltr" autocomplete="off">
+      <button class="btn btn-blue" id="saveTokenBtn">احفظ التوكن واربط</button>
+    </div>
+    <div class="notice notice-warn">
+      <span data-icon="shield"></span>
+      <p><b>التوكن ده زي الباسورد بالظبط:</b> متبعتوش لحد ومتنشرهوش. لو حصل واتسرب، ادخل على نفس الصفحة وامسحه من هناك (Revoke) واعمل واحد جديد.</p>
+    </div>
+    <div class="notice notice-err hidden" id="tokenError"></div>
+  </section>
+
+  <!-- منطقة الشغل بعد الربط -->
+  <div id="workspace" class="hidden">
+
+    <section class="panel">
+      <h2><span data-icon="tag"></span> كود الأفلييت</h2>
+      <p class="panel-sub">لو عندك كود أمازون أسوشيتس، حطه هنا وهيتضاف تلقائيًا لكل روابط المنتجات. سيبه فاضي لو لسه مجاهزوش.</p>
+      <div class="tag-row">
+        <input type="text" id="tagInput" placeholder="مثال: talebtalta-21" dir="ltr">
+      </div>
+    </section>
+
+    <div class="admin-layout">
+
+      <!-- فورم المنتج -->
+      <section class="panel">
+        <h2><span data-icon="plus"></span> <span id="formTitle">ضيف منتج جديد</span></h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">اسم المنتج</label>
+            <input type="text" id="fName" placeholder="مثال: آلة حاسبة علمية">
+          </div>
+          <div class="field">
+            <label for="fDesc">وصف قصير</label>
+            <textarea id="fDesc" placeholder="جملة أو اتنين تقنع الطالب ليه المنتج ده يستاهل"></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fCat">القسم</label>
+              <input type="text" id="fCat" list="catList" placeholder="اختار أو اكتب قسم جديد">
+              <datalist id="catList"></datalist>
+            </div>
+            <div class="field">
+              <label for="fUrl">رابط المنتج على أمازون</label>
+              <input type="url" id="fUrl" placeholder="https://www.amazon.eg/…" dir="ltr">
+              <p class="hint">انسخ الرابط من صفحة المنتج على أمازون، أو لينك بحث.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label>الأيقونة</label>
+            <div class="icon-picker" id="iconPicker"></div>
+          </div>
+          <div class="field">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:500">
+              <input type="checkbox" id="fPlaceholder" style="width:auto">
+              علّمه كمنتج تجريبي (بيظهر للزائر بشارة "منتج تجريبي")
+            </label>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-blue" id="submitProductBtn">ضيف المنتج</button>
+            <button class="btn hidden" id="cancelEditBtn" style="border-color:var(--line);color:var(--muted)">إلغاء التعديل</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- قائمة المنتجات -->
+      <section class="panel">
+        <h2><span data-icon="cart"></span> المنتجات الحالية</h2>
+        <p class="panel-sub">رتّب بالسهام، عدّل بالقلم، امسح بالسلة. الترتيب هنا هو نفس ترتيب الظهور في المتجر.</p>
+        <div class="notice notice-warn hidden" id="demoNotice">
+          <span data-icon="eye"></span>
+          <p>لسه فيه منتجات تجريبية معروضة في المتجر. لما تضيف منتجاتك الحقيقية، امسحها من هنا أو بضغطة واحدة: <button class="btn btn-blue" id="clearDemoBtn" style="padding:6px 16px;font-size:0.85rem">امسح كل التجريبية</button></p>
+        </div>
+        <div class="admin-list" id="adminList"></div>
+        <p class="empty-state" id="adminEmpty" hidden>مفيش منتجات لسه — ضيف أول منتج من الفورم.</p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- شريط النشر -->
+<div class="save-bar hidden" id="saveBar">
+  <div class="container">
+    <span class="save-status" id="saveStatus">كل التعديلات منشورة</span>
+    <button class="btn btn-ghost" id="discardBtn">تراجع عن التعديلات</button>
+    <button class="btn btn-primary" id="publishBtn">انشر التعديلات على الموقع</button>
+    <button class="btn btn-ghost" id="forgetTokenBtn" title="نسيان التوكن">انسَ التوكن</button>
+  </div>
+</div>
+
+<script src="assets/icons.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

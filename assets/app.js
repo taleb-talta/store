@@ -1,0 +1,161 @@
+/* متجر طالب تالتة — منطق واجهة الزائر */
+(function () {
+  "use strict";
+
+  var DATA_URL = "data/products.json";
+  var state = { products: [], settings: {}, activeCat: "الكل", query: "" };
+
+  /* تدرّجات لونية للأيقونات بالتناوب */
+  var TILE_VARIANTS = ["tile-royal", "tile-sky", "tile-yellow", "tile-navy"];
+
+  function buildAffiliateUrl(rawUrl, tag) {
+    try {
+      var u = new URL(rawUrl);
+      if (tag && /amazon\./i.test(u.hostname) && !u.searchParams.get("tag")) {
+        u.searchParams.set("tag", tag);
+      }
+      return u.toString();
+    } catch (e) {
+      return rawUrl;
+    }
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function categories() {
+    var seen = [];
+    state.products.forEach(function (p) {
+      if (p.cat && seen.indexOf(p.cat) === -1) seen.push(p.cat);
+    });
+    return seen;
+  }
+
+  function renderChips() {
+    var wrap = document.getElementById("categoryChips");
+    var cats = ["الكل"].concat(categories());
+    wrap.innerHTML = cats.map(function (c) {
+      var active = c === state.activeCat ? " is-active" : "";
+      return '<button class="chip' + active + '" role="tab" aria-selected="' + (c === state.activeCat) + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+    }).join("");
+    wrap.querySelectorAll(".chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.activeCat = b.getAttribute("data-cat");
+        renderChips();
+        renderGrid();
+      });
+    });
+
+    var fc = document.getElementById("footerCats");
+    if (fc) {
+      fc.innerHTML = categories().map(function (c) {
+        return '<li><a href="#products" data-cat="' + esc(c) + '">' + esc(c) + "</a></li>";
+      }).join("");
+      fc.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          state.activeCat = a.getAttribute("data-cat");
+          renderChips();
+          renderGrid();
+        });
+      });
+    }
+  }
+
+  function filtered() {
+    var q = state.query.trim();
+    return state.products.filter(function (p) {
+      if (state.activeCat !== "الكل" && p.cat !== state.activeCat) return false;
+      if (!q) return true;
+      var hay = (p.name + " " + p.desc + " " + p.cat);
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById("productGrid");
+    var list = filtered();
+    document.getElementById("emptyState").hidden = list.length > 0;
+    var tag = state.settings.affiliateTag || "";
+
+    grid.innerHTML = list.map(function (p, i) {
+      var tile = TILE_VARIANTS[i % TILE_VARIANTS.length];
+      var url = buildAffiliateUrl(p.url, tag);
+      var badge = p.placeholder
+        ? '<span class="badge badge-demo">منتج تجريبي</span>'
+        : "";
+      return (
+        '<article class="card reveal">' +
+          '<div class="card-top">' +
+            '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>" +
+            badge +
+          "</div>" +
+          '<span class="card-cat">' + esc(p.cat) + "</span>" +
+          "<h3>" + esc(p.name) + "</h3>" +
+          "<p>" + esc(p.desc) + "</p>" +
+          '<div class="card-foot">' +
+            '<span class="price-note">السعر والتقييم على أمازون</span>' +
+            '<a class="btn btn-card" href="' + esc(url) + '" target="_blank" rel="sponsored noopener">' +
+              "شوفه على أمازون " + iconSVG("external", "ic-btn") +
+            "</a>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    observeReveals();
+  }
+
+  /* حركة الظهور عند السكرول */
+  var io;
+  function observeReveals() {
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+    }
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { io.observe(el); });
+  }
+
+  function bindSearch() {
+    var input = document.getElementById("searchInput");
+    input.addEventListener("input", function () {
+      state.query = input.value;
+      renderGrid();
+    });
+  }
+
+  function load() {
+    fetch(DATA_URL, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        state.products = Array.isArray(data.products) ? data.products : [];
+        state.settings = data.settings || {};
+        renderChips();
+        renderGrid();
+      })
+      .catch(function () {
+        document.getElementById("emptyState").hidden = false;
+        document.getElementById("emptyState").textContent = "حصلت مشكلة في تحميل المنتجات — حدّث الصفحة كمان شوية.";
+      });
+  }
+
+  hydrateIcons(document);
+  bindSearch();
+  load();
+  observeReveals();
+})();

@@ -1,0 +1,123 @@
+{
+  "settings": {
+    "affiliateTag": "",
+    "storeName": "متجر طالب تالتة"
+  },
+  "categories": [
+    "أدوات المذاكرة",
+    "آلات حاسبة",
+    "المكتب والإضاءة",
+    "موبايل وإكسسوارات",
+    "موسم الامتحانات"
+  ],
+  "products": [
+    {
+      "id": "demo-01",
+      "name": "آلة حاسبة علمية",
+      "desc": "من النوع المعتمد في الامتحانات — أهم قطعة في الشنطة.",
+      "cat": "آلات حاسبة",
+      "icon": "calculator",
+      "url": "https://www.amazon.eg/s?k=%D8%A2%D9%84%D8%A9+%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9+%D8%B9%D9%84%D9%85%D9%8A%D8%A9+casio",
+      "placeholder": true
+    },
+    {
+      "id": "demo-02",
+      "name": "طقم أقلام جاف ملونة",
+      "desc": "ألوان مختلفة للعناوين والتلخيص — الملخص المرتب بيثبّت المعلومة.",
+      "cat": "أدوات المذاكرة",
+      "icon": "pen",
+      "url": "https://www.amazon.eg/s?k=%D8%A3%D9%82%D9%84%D8%A7%D9%85+%D8%AC%D8%A7%D9%81%D8%A9+%D9%85%D9%84%D9%88%D9%86%D8%A9",
+      "placeholder": true
+    },
+    {
+      "id": "demo-03",
+      "name": "هايلايتر باستيل",
+      "desc": "ظلال هادية مريحة للعين، مثالية لتحديد القوانين والتعريفات.",
+      "cat": "أدوات المذاكرة",
+      "icon": "highlighter",
+      "url": "https://www.amazon.eg/s?k=%D9%87%D8%A7%D9%8A%D9%84%D8%A7%D9%8A%D8%AA%D8%B1+%D8%A8%D8%A7%D8%B3%D8%AA%D9%8A%D9%84",
+      "placeholder": true
+    },
+    {
+      "id": "demo-04",
+      "name": "كشكول ملخصات مقسّم",
+      "desc": "كشكول بفواصل للمواد، كل مادة ليها جزءها — المراجعة بقت أسهل.",
+      "cat": "أدوات المذاكرة",
+      "icon": "notebook",
+      "url": "https://www.amazon.eg/s?k=%D9%83%D8%B4%D9%83%D9%88%D9%84+%D8%A8%D9%81%D9%88%D8%A7%D8%B5%D9%84",
+      "placeholder": true
+    },
+    {
+      "id": "demo-05",
+      "name": "لمبة مكتب LED",
+      "desc": "إضاءة قابلة للتعديل بدرجات مختلفة، عينك هترتاح في السهر الطويل.",
+      "cat": "المكتب والإضاءة",
+      "icon": "lamp",
+      "url": "https://www.amazon.eg/s?k=%D9%84%D9%85%D8%A8%D8%A9+%D9%85%D9%83%D8%AA%D8%A8+led",
+      "placeholder": true
+    },
+    {
+      "id": "demo-06",
+      "name": "منظم مكتب",
+      "desc": "مكان لكل حاجة: أقلام، نوتس، شاحن — مكتب نضيف يعني دماغ نضيفة.",
+      "cat": "المكتب والإضاءة",
+      "icon": "desk",
+      "url": "https://www.amazon.eg/s?k=%D9%85%D9%86%D8%B8%D9%85+%D9%85%D9%83%D8%AA%D8%A8",
+      "placeholder": true
+    },
+    {
+      "id": "demo-07",
+      "name": "سماعات عزل ضوضاء",
+      "desc": "اقفل على نفسك وذاكر — بتعزل دوشة البيت والشارع.",
+      "cat": "موبايل وإكسسوارات",
+      "icon": "headphones",
+      "url": "https://www.amazon.eg/s?k=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA+%D8%B9%D8%A7%D8%B2%D9%84%D8%A9+%D9%84%D9%84%D8%B6%D9%88%D8%B6%D8%A7%D8%A1",
+      "placeholder": true
+    },
+    {
+      "id": "demo-08",
+      "name": "باور بانك",
+      "desc": "المحاضرة أونلاين والموبايل بيفصل؟ ده الحل، خصوصًا في المواصلات.",
+      "cat": "موبايل وإكسسوارات",
+      "icon": "powerbank",
+      "url": "https://www.amazon.eg/s?k=%D8%A8%D8%A7%D9%88%D8%B1+%D8%A8%D8%A7%D9%86%D9%83",
+      "placeholder": true
+    },
+    {
+      "id": "demo-09",
+      "name": "حامل موبايل للمكتب",
+      "desc": "ثبّت الموبايل قدامك في المحاضرة، من غير ما رقبتك تتعب.",
+      "cat": "موبايل وإكسسوارات",
+      "icon": "phone-stand",
+      "url": "https://www.amazon.eg/s?k=%D8%AD%D8%A7%D9%85%D9%84+%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84+%D9%85%D9%83%D8%AA%D8%A8",
+      "placeholder": true
+    },
+    {
+      "id": "demo-10",
+      "name": "منبه دراسة صامت",
+      "desc": "من غير تيك-تاك مزعجة — للتوقيت أثناء حل الامتحانات التجريبية.",
+      "cat": "موسم الامتحانات",
+      "icon": "alarm",
+      "url": "https://www.amazon.eg/s?k=%D9%85%D9%86%D8%A8%D9%87+%D8%B5%D8%A7%D9%85%D8%AA",
+      "placeholder": true
+    },
+    {
+      "id": "demo-11",
+      "name": "سدادات ودن للمذاكرة",
+      "desc": "تركيز كامل في وسط أي دوشة — صغيرة بس بتفرق جدًا في المراجعة الأخيرة.",
+      "cat": "موسم الامتحانات",
+      "icon": "earplugs",
+      "url": "https://www.amazon.eg/s?k=%D8%B3%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA+%D9%88%D8%AF%D9%86",
+      "placeholder": true
+    },
+    {
+      "id": "demo-12",
+      "name": "حافظة أوراق A4",
+      "desc": "امتحاناتك التجريبية وأوراقك المهمة في مكان واحد، مش مكرمشة في الشنطة.",
+      "cat": "موسم الامتحانات",
+      "icon": "folder",
+      "url": "https://www.amazon.eg/s?k=%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A3%D9%88%D8%B1%D8%A7%D9%82+a4",
+      "placeholder": true
+    }
+  ]
+}
