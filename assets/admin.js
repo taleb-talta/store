@@ -451,12 +451,12 @@
   function onImgFile() {
     var input = $("fImgFile");
     var f = input.files && input.files[0];
-    input.value = "";
     if (!f) return;
     if (!/^image\//.test(f.type)) { alert("الملف ده مش صورة. اختار صورة JPG أو PNG."); return; }
     if (f.size > 15 * 1024 * 1024) { alert("الصورة كبيرة أوي (أكبر من 15 ميجا). اختار صورة أصغر."); return; }
     setStatus("بنصغّر الصورة…");
     compressImage(f, function (dataUrl) {
+      input.value = "";
       state.formImg = {
         mode: "pending", url: "", dataUrl: dataUrl,
         base64: dataUrl.split(",")[1], ext: "jpg"
