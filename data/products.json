@@ -28,7 +28,8 @@
       "cat": "أدوات المذاكرة",
       "icon": "pen",
       "url": "https://www.amazon.eg/s?k=%D8%A3%D9%82%D9%84%D8%A7%D9%85+%D8%AC%D8%A7%D9%81%D8%A9+%D9%85%D9%84%D9%88%D9%86%D8%A9",
-      "placeholder": true
+      "placeholder": true,
+      "img": "images/demo-02-mxa6o6cv.jpg"
     },
     {
       "id": "demo-03",
