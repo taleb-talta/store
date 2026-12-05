@@ -971,6 +971,7 @@ textarea { resize: vertical; min-height: 74px; }
   transition: background .2s ease, transform .2s ease, color .2s ease;
 }
 .store .gallery-arrow:hover { background: var(--navy); color: #fff; transform: translateY(-50%) scale(1.05); }
+.store .gallery-arrow[hidden], .store .gallery-thumbs[hidden] { display: none; }
 .store .gallery-prev { inset-inline-start: 12px; }
 .store .gallery-next { inset-inline-end: 12px; }
 .store .gallery-count {

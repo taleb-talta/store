@@ -94,7 +94,7 @@
     });
 
     var multi = imgs.length > 1;
-    prev.hidden = next.hidden = count.hidden = !multi;
+    prev.hidden = next.hidden = count.hidden = thumbs.hidden = !multi;
     count.textContent = "1 / " + imgs.length;
 
     show(0);
