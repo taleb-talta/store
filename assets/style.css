@@ -880,3 +880,27 @@ textarea { resize: vertical; min-height: 74px; }
   padding: 5px 12px; border-radius: 999px;
   box-shadow: 0 6px 14px rgba(10, 27, 51, .10);
 }
+
+/* ==========================================================
+   v10 — تصليحات: خانة البحث، شريط الفلاتر، زرار الكارت
+   ========================================================== */
+
+/* الفلاتر: تلف بدل ما تتقطع على حرف الصفحة */
+.store .filter-bar { flex-wrap: wrap; row-gap: 10px; }
+.store .chips { flex-wrap: wrap; overflow-x: visible; row-gap: 8px; }
+.store .search-box { max-width: 100%; }
+.store .search-box input { padding-inline-start: 40px; padding-inline-end: 14px; text-overflow: ellipsis; }
+@media (min-width: 641px) {
+  .store .search-box { width: 280px; flex: 0 0 280px; }
+}
+
+/* زرار الكارت: كحلي مليان زي زرار الهيرو */
+.store .btn-card {
+  background: var(--navy); border-color: var(--navy); color: #fff;
+  box-shadow: 0 10px 22px rgba(10, 27, 51, .18);
+}
+.store .btn-card:hover {
+  background: #16294A; border-color: #16294A; color: #fff;
+  transform: translateY(-1px); box-shadow: 0 16px 30px rgba(10, 27, 51, .24);
+}
+.store .btn-card svg { color: #fff; }
