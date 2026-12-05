@@ -100,9 +100,9 @@
           "<h3>" + esc(p.name) + "</h3>" +
           "<p>" + esc(p.desc) + "</p>" +
           '<div class="card-foot">' +
-            '<span class="price-note">السعر والتقييم على أمازون</span>' +
+            '<span class="price-note">السعر والتقييم في صفحة المنتج</span>' +
             '<a class="btn btn-card" href="' + esc(url) + '" target="_blank" rel="sponsored noopener">' +
-              "شوفه على أمازون " + iconSVG("external", "ic-btn") +
+              "اشتري دلوقتي " + iconSVG("external", "ic-btn") +
             "</a>" +
           "</div>" +
         "</article>"
