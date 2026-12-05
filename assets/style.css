@@ -874,7 +874,9 @@ textarea { resize: vertical; min-height: 74px; }
 }
 
 /* شارة المنتج التجريبي: شكل أنضف بدل الحدود المتقطعة */
+.store .badge-demo,
 .store .card-top.has-img .badge-demo {
   background: #FFF4D6; border: 0; color: #6B4E00;
-  padding: 5px 12px; box-shadow: 0 6px 14px rgba(10, 27, 51, .10);
+  padding: 5px 12px; border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(10, 27, 51, .10);
 }
