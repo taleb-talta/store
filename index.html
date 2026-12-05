@@ -6,11 +6,10 @@
 <title>متجر طالب تالتة | كل أدوات المذاكرة في مكان واحد</title>
 <meta name="description" content="متجر طالب تالتة: مختارات أدوات المذاكرة والامتحانات لطلبة تالتة ثانوي. اختار اللي يناسبك واشتري من المصدر مباشرة.">
 <meta name="theme-color" content="#1E56C8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 
@@ -34,28 +33,30 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <span class="hero-pill">مختارات مخصوص لطلبة تالتة ثانوي</span>
-      <h1>كل اللي تحتاجه للمذاكرة،<br><span class="hl">متجمع لك في مكان واحد</span></h1>
-      <p>اختارنا لك أدوات المذاكرة والامتحانات قطعة قطعة: من القلم والآلة الحاسبة، لحد الإضاءة وسماعات التركيز.</p>
-      <div class="hero-actions">
+<section class="ehero">
+  <div class="container ehero-grid">
+    <div class="ehero-copy">
+      <div class="ekicker"><span></span>أدوات مذاكرة مختارة</div>
+      <h1 class="ehero-title">
+        <span class="el"><span>مذاكرة أسهل،</span></span>
+        <span class="el"><span>بأدوات</span></span>
+        <span class="el"><span><em class="emk">بتفرق فعلاً</em></span></span>
+      </h1>
+      <p class="ehero-lead">جمعنا لك الأدوات اللي بتفرق في المذاكرة والامتحانات: آلة حاسبة، إضاءة مريحة، سماعات تركيز، وأدوات تنظيم. مختارة واحدة واحدة، من غير حشو.</p>
+      <div class="ehero-actions">
         <a class="btn btn-primary" href="#products">اتفرج على المنتجات</a>
-        <a class="btn btn-ghost" href="#how">إزاي بيشتغل المتجر؟</a>
+        <a class="btn btn-outline" href="#how">إزاي بيشتغل؟</a>
       </div>
-      <ul class="hero-points">
-        <li>من غير أسعار وهمية — السعر الحقيقي وقت الشراء</li>
-        <li>اختيارات مناسبة لميزانية الطالب</li>
-        <li>روابط مباشرة لمصادر موثوقة</li>
-      </ul>
+      <div class="ehero-stats">
+        <div><b>12</b><span>أداة مختارة</span></div>
+        <div><b>6</b><span>أقسام</span></div>
+        <div><b>0</b><span>أسعار وهمية</span></div>
+      </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="float-card fc-1"><span class="fc-ic" data-icon="calculator"></span><b>آلة حاسبة علمية</b><i>أساسية لكل امتحان</i></div>
-      <div class="float-card fc-2"><span class="fc-ic" data-icon="lamp"></span><b>لمبة مكتب LED</b><i>إضاءة مريحة للمذاكرة</i></div>
-      <div class="float-card fc-3"><span class="fc-ic" data-icon="headphones"></span><b>سماعات تركيز</b><i>عزل عن أي دوشة</i></div>
-      <div class="float-card fc-4"><span class="fc-ic" data-icon="notebook"></span><b>كشكول ملخصات</b><i>نظّم مراجعتك</i></div>
+    <div class="ehero-art">
+      <img src="images/demo-calculator.jpg" alt="آلة حاسبة علمية" width="900" height="900" fetchpriority="high">
+      <span class="art-tag">الأكثر طلبًا</span>
+      <div class="art-cap">آلة حاسبة علمية<small>أساسية لكل امتحان</small></div>
     </div>
   </div>
 </section>
@@ -158,6 +159,6 @@
 </div>
 
 <script src="assets/icons.js?v=7"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=8"></script>
 </body>
 </html>
