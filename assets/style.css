@@ -900,7 +900,14 @@ textarea { resize: vertical; min-height: 74px; }
   box-shadow: 0 10px 22px rgba(10, 27, 51, .18);
 }
 .store .btn-card:hover {
-  background: #16294A; border-color: #16294A; color: #fff;
-  transform: translateY(-1px); box-shadow: 0 16px 30px rgba(10, 27, 51, .24);
+  background: #061225; border-color: #061225; color: #fff;
+  transform: translateY(-2px); box-shadow: 0 18px 34px rgba(10, 27, 51, .28);
 }
 .store .btn-card svg { color: #fff; }
+
+/* الموبايل: الشيبس تلف والشريط يمشي مع الصفحة بدل ما ياكل نص الشاشة */
+@media (max-width: 640px) {
+  .store .filter-bar-wrap { position: static; }
+  .store .chips .chip { font-size: .82rem; padding: 8px 13px; }
+  .store .filter-bar { padding-block: 10px; }
+}
