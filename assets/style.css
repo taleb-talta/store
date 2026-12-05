@@ -911,3 +911,19 @@ textarea { resize: vertical; min-height: 74px; }
   .store .chips .chip { font-size: .82rem; padding: 8px 13px; }
   .store .filter-bar { padding-block: 10px; }
 }
+
+/* الموبايل: الشيبس صف واحد بسكرول أفقي وتلاشي على الحرف الشمال */
+@media (max-width: 640px) {
+  .store .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%; max-width: 100%; min-width: 0; flex: 0 0 auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-block: 3px;
+    padding-inline-end: 4px;
+    -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 36px), transparent 100%);
+    mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 36px), transparent 100%);
+  }
+  .store .chips::-webkit-scrollbar { display: none; height: 0; }
+}
