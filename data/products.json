@@ -18,7 +18,8 @@
       "cat": "آلات حاسبة",
       "icon": "calculator",
       "url": "https://www.amazon.eg/s?k=%D8%A2%D9%84%D8%A9+%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9+%D8%B9%D9%84%D9%85%D9%8A%D8%A9+casio",
-      "placeholder": true
+      "placeholder": true,
+      "img": "images/demo-calculator.jpg"
     },
     {
       "id": "demo-02",
@@ -54,7 +55,8 @@
       "cat": "المكتب والإضاءة",
       "icon": "lamp",
       "url": "https://www.amazon.eg/s?k=%D9%84%D9%85%D8%A8%D8%A9+%D9%85%D9%83%D8%AA%D8%A8+led",
-      "placeholder": true
+      "placeholder": true,
+      "img": "images/demo-lamp.jpg"
     },
     {
       "id": "demo-06",
@@ -72,7 +74,8 @@
       "cat": "موبايل وإكسسوارات",
       "icon": "headphones",
       "url": "https://www.amazon.eg/s?k=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA+%D8%B9%D8%A7%D8%B2%D9%84%D8%A9+%D9%84%D9%84%D8%B6%D9%88%D8%B6%D8%A7%D8%A1",
-      "placeholder": true
+      "placeholder": true,
+      "img": "images/demo-headphones.jpg"
     },
     {
       "id": "demo-08",

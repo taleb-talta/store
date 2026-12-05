@@ -86,9 +86,13 @@
       var badge = p.placeholder
         ? '<span class="badge badge-demo">منتج تجريبي</span>'
         : "";
+      var media = p.img
+        ? '<div class="card-media"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></div>'
+        : "";
       return (
         '<article class="card reveal">' +
-          '<div class="card-top">' +
+          '<div class="card-top' + (p.img ? " has-img" : "") + '">' +
+            media +
             '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>" +
             badge +
           "</div>" +
@@ -104,6 +108,17 @@
         "</article>"
       );
     }).join("");
+
+    grid.querySelectorAll(".card-media img").forEach(function (img) {
+      img.addEventListener("error", function () {
+        var top = img.closest(".card-top");
+        if (top) top.classList.remove("has-img");
+        img.remove();
+      });
+      img.addEventListener("click", function () {
+        openLightbox(img.getAttribute("src"), img.getAttribute("alt"));
+      });
+    });
 
     observeReveals();
   }
@@ -126,6 +141,33 @@
       }, { threshold: 0.12 });
     }
     document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { io.observe(el); });
+  }
+
+  /* عارض الصورة الكبيرة */
+  var lb = null, lbImg = null;
+
+  function openLightbox(src, alt) {
+    if (!lb || !src) return;
+    lbImg.src = src;
+    lbImg.alt = alt || "";
+    lb.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.add("hidden");
+    lbImg.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+
+  function bindLightbox() {
+    lb = document.getElementById("lightbox");
+    lbImg = document.getElementById("lightboxImg");
+    if (!lb || !lbImg) return;
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
   }
 
   function bindSearch() {
@@ -155,6 +197,7 @@
   }
 
   hydrateIcons(document);
+  bindLightbox();
   bindSearch();
   load();
   observeReveals();

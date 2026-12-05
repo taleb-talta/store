@@ -10,12 +10,16 @@
   var API = "https://api.github.com/repos/" + REPO + "/contents/" + FILE_PATH;
   var TOKEN_KEY = "tt_store_gh_token";
 
+  function emptyImg() { return { mode: "none", url: "", dataUrl: "", base64: "", ext: "jpg" }; }
+
   var state = {
     token: localStorage.getItem(TOKEN_KEY) || "",
     sha: null,
     data: { settings: { affiliateTag: "" }, categories: [], products: [] },
     dirty: false,
-    editingId: null
+    editingId: null,
+    formImg: emptyImg(),
+    pendingImages: {}
   };
 
   var TILE_VARIANTS = ["tile-royal", "tile-sky", "tile-yellow", "tile-navy"];
@@ -43,6 +47,10 @@
   function markDirty() {
     state.dirty = true;
     setStatus("عندك تعديلات لسه متنشرتش", "dirty");
+  }
+
+  function contentApi(path) {
+    return "https://api.github.com/repos/" + REPO + "/contents/" + path;
   }
 
   function headers() {
@@ -108,8 +116,56 @@
   /* ---------- النشر ---------- */
   function publish(retried) {
     $("publishBtn").disabled = true;
-    setStatus("بننشر التعديلات…");
     syncFormlessData();
+    var pending = Object.keys(state.pendingImages);
+    if (pending.length) {
+      uploadImages(pending, 0, function (err) {
+        if (err) { handlePublishError(err); return; }
+        commitData(retried);
+      });
+      return;
+    }
+    commitData(retried);
+  }
+
+  /* رفع صور المنتجات ملف ملف على الريبو */
+  function uploadImages(paths, i, done) {
+    if (i >= paths.length) { done(null); return; }
+    var path = paths[i];
+    setStatus("بنرفع الصور… (" + (i + 1) + " من " + paths.length + ")", "dirty");
+    fetch(contentApi(path), {
+      method: "PUT",
+      headers: headers(),
+      body: JSON.stringify({
+        message: "إضافة صورة منتج من لوحة التحكم",
+        content: state.pendingImages[path],
+        branch: "main"
+      })
+    })
+      .then(function (r) {
+        if (r.status === 401) throw { code: 401 };
+        if (!r.ok) throw { code: r.status };
+        uploadImages(paths, i + 1, done);
+      })
+      .catch(function (err) { done(err || { code: 0 }); });
+  }
+
+  function handlePublishError(err) {
+    $("publishBtn").disabled = false;
+    if (err && err.code === 401) {
+      localStorage.removeItem(TOKEN_KEY);
+      state.token = "";
+      showTokenPanel("التوكن رفضه GitHub وقت الحفظ. اعمل واحد جديد والصقه تحت.", true);
+    } else if (err && err.code === 409) {
+      setStatus("فيه نسخة أجدد على GitHub — بنحدّث وبنحاول تاني…", "dirty");
+      refreshShaThenPublish();
+    } else {
+      setStatus("النشر ما تمش — جرّب تاني. لو تكررت كلم إنستنكت.", "err");
+    }
+  }
+
+  function commitData(retried) {
+    setStatus("بننشر التعديلات…");
     fetch(API, {
       method: "PUT",
       headers: headers(),
@@ -129,19 +185,11 @@
       .then(function (res) {
         state.sha = res.content.sha;
         state.dirty = false;
+        state.pendingImages = {};
         setStatus("اتنشرت بنجاح — التعديل هيظهر على الموقع خلال دقيقة لدقيقتين", "ok");
       })
       .catch(function (err) {
-        if (err && err.code === 401) {
-          localStorage.removeItem(TOKEN_KEY);
-          state.token = "";
-          showTokenPanel("التوكن رفضه GitHub وقت الحفظ. اعمل واحد جديد والصقه تحت.", true);
-        } else if (err && err.code === 409) {
-          setStatus("فيه نسخة أجدد على GitHub — بنحدّث وبنحاول تاني…", "dirty");
-          refreshShaThenPublish();
-        } else {
-          setStatus("النشر ما تمش — جرّب تاني. لو تكررت كلم إنستنكت.", "err");
-        }
+        handlePublishError(err);
       })
       .finally(function () {
         $("publishBtn").disabled = false;
@@ -206,9 +254,13 @@
 
     list.innerHTML = products.map(function (p, i) {
       var tile = TILE_VARIANTS[i % TILE_VARIANTS.length];
+      var iconTile = '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>";
+      var thumb = '<span class="admin-thumb' + (p.img ? " has-img" : "") + '">' +
+        (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : "") +
+        iconTile + "</span>";
       return (
         '<div class="admin-item" data-id="' + esc(p.id) + '">' +
-          '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>" +
+          thumb +
           '<div class="admin-item-info">' +
             "<b>" + esc(p.name) + (p.placeholder ? '<span class="demo-flag">تجريبي</span>' : "") + "</b>" +
             "<small>" + esc(p.cat) + " · <a class=\"admin-url\" href=\"" + esc(p.url) + "\" target=\"_blank\" rel=\"sponsored noopener\">رابط أمازون</a></small>" +
@@ -222,6 +274,14 @@
         "</div>"
       );
     }).join("");
+
+    list.querySelectorAll(".admin-thumb img").forEach(function (img) {
+      img.addEventListener("error", function () {
+        var th = img.closest(".admin-thumb");
+        if (th) th.classList.remove("has-img");
+        img.remove();
+      });
+    });
 
     list.querySelectorAll(".admin-item").forEach(function (row) {
       var id = row.getAttribute("data-id");
@@ -270,6 +330,7 @@
     $("fCat").value = p.cat || "";
     $("fUrl").value = p.url || "";
     $("fPlaceholder").checked = !!p.placeholder;
+    setFormImg(p.img || "");
     chosenIcon = p.icon || "tag";
     renderIconPicker();
     $("fName").focus();
@@ -285,6 +346,7 @@
     $("fCat").value = "";
     $("fUrl").value = "";
     $("fPlaceholder").checked = false;
+    setFormImg("");
     chosenIcon = "tag";
     renderIconPicker();
   }
@@ -298,13 +360,16 @@
     if (!/^https?:\/\//i.test(url)) { alert("الرابط لازم يبدأ بـ https://"); return; }
     if (!cat) cat = "عام";
 
+    var pid = state.editingId || ("p-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e4).toString(36));
+
     var fields = {
       name: name,
       desc: $("fDesc").value.trim(),
       cat: cat,
       url: url,
       icon: chosenIcon,
-      placeholder: $("fPlaceholder").checked
+      placeholder: $("fPlaceholder").checked,
+      img: resolveImageValue(pid)
     };
 
     if (state.editingId) {
@@ -314,7 +379,7 @@
         state.data.products[i] = Object.assign({}, old, fields);
       }
     } else {
-      fields.id = "p-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e4).toString(36);
+      fields.id = pid;
       state.data.products.push(fields);
     }
     if (state.data.categories.indexOf(cat) === -1) state.data.categories.push(cat);
@@ -322,6 +387,84 @@
     resetForm();
     renderList();
     renderCatList();
+  }
+
+  /* ---------- الصور ---------- */
+  function setFormImg(val) {
+    var v = String(val || "").trim();
+    state.formImg = v
+      ? { mode: "url", url: v, dataUrl: "", base64: "", ext: "jpg" }
+      : emptyImg();
+    if ($("fImgUrl")) $("fImgUrl").value = v;
+    renderImgPreview();
+  }
+
+  function renderImgPreview() {
+    var box = $("imgPreview");
+    if (!box) return;
+    var src = state.formImg.mode === "pending" ? state.formImg.dataUrl
+      : state.formImg.mode === "url" ? state.formImg.url : "";
+    if (!src) { box.innerHTML = "<span>مفيش صورة</span>"; return; }
+    box.innerHTML = '<img src="' + esc(src) + '" alt="">';
+    box.querySelector("img").addEventListener("error", function () {
+      box.innerHTML = "<span>الصورة مش ظاهرة — اتأكد من الرابط</span>";
+    });
+  }
+
+  function resolveImageValue(pid) {
+    var f = state.formImg;
+    if (f.mode === "pending" && f.base64) {
+      var path = "images/" + pid + "-" + Date.now().toString(36) + "." + f.ext;
+      state.pendingImages[path] = f.base64;
+      return path;
+    }
+    if (f.mode === "url" && f.url) return f.url;
+    return "";
+  }
+
+  /* بنصغّر الصورة على الجهاز قبل الرفع عشان الريبو والموقع يفضلوا خفاف */
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onerror = function () { alert("مش عارفين نقرا الصورة دي. جرّب صورة تانية."); };
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onerror = function () { alert("مش عارفين نفتح الصورة دي. جرّب صورة JPG أو PNG."); };
+      img.onload = function () {
+        var max = 900;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var cw = Math.max(1, Math.round(img.width * scale));
+        var ch = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement("canvas");
+        c.width = cw;
+        c.height = ch;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        cb(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function onImgFile() {
+    var input = $("fImgFile");
+    var f = input.files && input.files[0];
+    input.value = "";
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { alert("الملف ده مش صورة. اختار صورة JPG أو PNG."); return; }
+    if (f.size > 15 * 1024 * 1024) { alert("الصورة كبيرة أوي (أكبر من 15 ميجا). اختار صورة أصغر."); return; }
+    setStatus("بنصغّر الصورة…");
+    compressImage(f, function (dataUrl) {
+      state.formImg = {
+        mode: "pending", url: "", dataUrl: dataUrl,
+        base64: dataUrl.split(",")[1], ext: "jpg"
+      };
+      $("fImgUrl").value = "";
+      renderImgPreview();
+      markDirty();
+    });
   }
 
   /* ---------- ربط الأحداث ---------- */
@@ -360,12 +503,33 @@
       renderList();
     });
 
+    $("fImgFile").addEventListener("change", onImgFile);
+
+    $("fImgUrl").addEventListener("input", function () {
+      var v = this.value.trim();
+      if (!v) {
+        if (state.formImg.mode === "url") { state.formImg = emptyImg(); renderImgPreview(); }
+        return;
+      }
+      state.formImg = { mode: "url", url: v, dataUrl: "", base64: "", ext: "jpg" };
+      renderImgPreview();
+      markDirty();
+    });
+
+    $("clearImgBtn").addEventListener("click", function () {
+      state.formImg = emptyImg();
+      $("fImgUrl").value = "";
+      renderImgPreview();
+      markDirty();
+    });
+
     $("tagInput").addEventListener("input", markDirty);
   }
 
   /* ---------- تشغيل ---------- */
   hydrateIcons(document);
   bind();
+  renderImgPreview();
   if (state.token) {
     loadData();
   } else {
