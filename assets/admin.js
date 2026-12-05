@@ -423,29 +423,43 @@
   }
 
   /* بنصغّر الصورة على الجهاز قبل الرفع عشان الريبو والموقع يفضلوا خفاف */
-  function compressImage(file, cb) {
-    var reader = new FileReader();
-    reader.onerror = function () { alert("مش عارفين نقرا الصورة دي. جرّب صورة تانية."); };
-    reader.onload = function (e) {
-      var img = new Image();
-      img.onerror = function () { alert("مش عارفين نفتح الصورة دي. جرّب صورة JPG أو PNG."); };
-      img.onload = function () {
-        var max = 900;
-        var scale = Math.min(1, max / Math.max(img.width, img.height));
-        var cw = Math.max(1, Math.round(img.width * scale));
-        var ch = Math.max(1, Math.round(img.height * scale));
-        var c = document.createElement("canvas");
-        c.width = cw;
-        c.height = ch;
-        var ctx = c.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, cw, ch);
-        ctx.drawImage(img, 0, 0, cw, ch);
-        cb(c.toDataURL("image/jpeg", 0.82));
-      };
-      img.src = e.target.result;
+  function compressImage(file, cb, attempt) {
+    attempt = attempt || 0;
+    var url;
+    try {
+      url = URL.createObjectURL(file);
+    } catch (err) {
+      url = null;
+    }
+    if (!url) {
+      alert("مش عارفين نفتح الصورة دي. جرّب صورة JPG أو PNG تانية.");
+      return;
+    }
+    var img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      var max = 900;
+      var scale = Math.min(1, max / Math.max(img.width, img.height));
+      var cw = Math.max(1, Math.round(img.width * scale));
+      var ch = Math.max(1, Math.round(img.height * scale));
+      var c = document.createElement("canvas");
+      c.width = cw;
+      c.height = ch;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      cb(c.toDataURL("image/jpeg", 0.82));
     };
-    reader.readAsDataURL(file);
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      if (attempt < 1) {
+        setTimeout(function () { compressImage(file, cb, attempt + 1); }, 250);
+        return;
+      }
+      alert("مش عارفين نفتح الصورة دي. جرّب صورة JPG أو PNG تانية.");
+    };
+    img.src = url;
   }
 
   function onImgFile() {
