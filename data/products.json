@@ -19,7 +19,10 @@
       "icon": "calculator",
       "url": "https://www.amazon.eg/s?k=%D8%A2%D9%84%D8%A9+%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9+%D8%B9%D9%84%D9%85%D9%8A%D8%A9+casio",
       "placeholder": true,
-      "img": "images/demo-calculator.jpg"
+      "img": "images/demo-calculator.jpg",
+      "images": [
+        "images/demo-calculator.jpg"
+      ]
     },
     {
       "id": "demo-02",
@@ -29,7 +32,10 @@
       "icon": "pen",
       "url": "https://www.amazon.eg/s?k=%D8%A3%D9%82%D9%84%D8%A7%D9%85+%D8%AC%D8%A7%D9%81%D8%A9+%D9%85%D9%84%D9%88%D9%86%D8%A9",
       "placeholder": true,
-      "img": "images/demo-02-mxa6o6cv.jpg"
+      "img": "images/demo-02-mxa6o6cv.jpg",
+      "images": [
+        "images/demo-02-mxa6o6cv.jpg"
+      ]
     },
     {
       "id": "demo-03",
@@ -38,7 +44,8 @@
       "cat": "أدوات المذاكرة",
       "icon": "highlighter",
       "url": "https://www.amazon.eg/s?k=%D9%87%D8%A7%D9%8A%D9%84%D8%A7%D9%8A%D8%AA%D8%B1+%D8%A8%D8%A7%D8%B3%D8%AA%D9%8A%D9%84",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     },
     {
       "id": "demo-04",
@@ -47,7 +54,8 @@
       "cat": "أدوات المذاكرة",
       "icon": "notebook",
       "url": "https://www.amazon.eg/s?k=%D9%83%D8%B4%D9%83%D9%88%D9%84+%D8%A8%D9%81%D9%88%D8%A7%D8%B5%D9%84",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     },
     {
       "id": "demo-05",
@@ -57,7 +65,10 @@
       "icon": "lamp",
       "url": "https://www.amazon.eg/s?k=%D9%84%D9%85%D8%A8%D8%A9+%D9%85%D9%83%D8%AA%D8%A8+led",
       "placeholder": true,
-      "img": "images/demo-lamp.jpg"
+      "img": "images/demo-lamp.jpg",
+      "images": [
+        "images/demo-lamp.jpg"
+      ]
     },
     {
       "id": "demo-06",
@@ -66,7 +77,8 @@
       "cat": "المكتب والإضاءة",
       "icon": "desk",
       "url": "https://www.amazon.eg/s?k=%D9%85%D9%86%D8%B8%D9%85+%D9%85%D9%83%D8%AA%D8%A8",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     },
     {
       "id": "demo-07",
@@ -76,7 +88,10 @@
       "icon": "headphones",
       "url": "https://www.amazon.eg/s?k=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA+%D8%B9%D8%A7%D8%B2%D9%84%D8%A9+%D9%84%D9%84%D8%B6%D9%88%D8%B6%D8%A7%D8%A1",
       "placeholder": true,
-      "img": "images/demo-headphones.jpg"
+      "img": "images/demo-headphones.jpg",
+      "images": [
+        "images/demo-headphones.jpg"
+      ]
     },
     {
       "id": "demo-08",
@@ -85,7 +100,8 @@
       "cat": "موبايل وإكسسوارات",
       "icon": "powerbank",
       "url": "https://www.amazon.eg/s?k=%D8%A8%D8%A7%D9%88%D8%B1+%D8%A8%D8%A7%D9%86%D9%83",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     },
     {
       "id": "demo-09",
@@ -94,7 +110,8 @@
       "cat": "موبايل وإكسسوارات",
       "icon": "phone-stand",
       "url": "https://www.amazon.eg/s?k=%D8%AD%D8%A7%D9%85%D9%84+%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84+%D9%85%D9%83%D8%AA%D8%A8",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     },
     {
       "id": "demo-10",
@@ -103,7 +120,8 @@
       "cat": "موسم الامتحانات",
       "icon": "alarm",
       "url": "https://www.amazon.eg/s?k=%D9%85%D9%86%D8%A8%D9%87+%D8%B5%D8%A7%D9%85%D8%AA",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     },
     {
       "id": "demo-11",
@@ -112,7 +130,8 @@
       "cat": "موسم الامتحانات",
       "icon": "earplugs",
       "url": "https://www.amazon.eg/s?k=%D8%B3%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA+%D9%88%D8%AF%D9%86",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     },
     {
       "id": "demo-12",
@@ -121,7 +140,8 @@
       "cat": "موسم الامتحانات",
       "icon": "folder",
       "url": "https://www.amazon.eg/s?k=%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A3%D9%88%D8%B1%D8%A7%D9%82+a4",
-      "placeholder": true
+      "placeholder": true,
+      "images": []
     }
   ]
 }

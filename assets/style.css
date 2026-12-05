@@ -927,3 +927,141 @@ textarea { resize: vertical; min-height: 74px; }
   }
   .store .chips::-webkit-scrollbar { display: none; height: 0; }
 }
+
+/* ==========================================================
+   v11 — صفحة المنتج الواحدة + جاليري + إدارة الصور في اللوحة
+   ========================================================== */
+
+/* لينك الكارت الداخلي */
+.store .card h3 a { color: inherit; text-decoration: none; }
+.store .card h3 a:hover { color: var(--royal); }
+.store .card-media-link { display: block; }
+.store .card-media-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; border-radius: 16px; }
+
+/* ---------- صفحة المنتج ---------- */
+.store .pdp { background: #fff; padding-block: 18px 0; }
+.store .pdp-crumbs {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .84rem; color: var(--muted); padding-block: 6px 18px;
+}
+.store .pdp-crumbs a { color: var(--royal); text-decoration: none; }
+.store .pdp-crumbs a:hover { text-decoration: underline; }
+.store .pdp-grid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 44px; align-items: start; padding-bottom: 42px;
+}
+.store .pdp-gallery { min-width: 0; }
+.store .gallery-main {
+  position: relative; border: 1px solid var(--line); border-radius: 20px;
+  background: #F7F9FC; overflow: hidden; aspect-ratio: 4 / 3;
+}
+.store .gallery-stage { width: 100%; height: 100%; display: grid; place-items: center; }
+.store .gallery-stage img {
+  width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-in;
+  background: #fff;
+}
+.store .gallery-empty { color: var(--muted); font-size: .95rem; }
+.store .gallery-arrow {
+  position: absolute; top: 50%; translate: 0 -50%;
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .94); color: var(--navy);
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; padding-bottom: 3px;
+  box-shadow: 0 8px 20px rgba(10, 27, 51, .14);
+  transition: background .2s ease, transform .2s ease, color .2s ease;
+}
+.store .gallery-arrow:hover { background: var(--navy); color: #fff; transform: translateY(-50%) scale(1.05); }
+.store .gallery-prev { inset-inline-start: 12px; }
+.store .gallery-next { inset-inline-end: 12px; }
+.store .gallery-count {
+  position: absolute; inset-inline-end: 12px; bottom: 12px;
+  background: rgba(10, 27, 51, .78); color: #fff;
+  font-family: var(--font-head); font-size: .76rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px;
+}
+.store .gallery-thumbs {
+  display: flex; gap: 10px; margin-top: 12px;
+  overflow-x: auto; scrollbar-width: none; padding-block: 2px;
+}
+.store .gallery-thumbs::-webkit-scrollbar { display: none; }
+.store .thumb {
+  flex: none; width: 78px; height: 78px; padding: 0; cursor: pointer;
+  border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+  background: #fff; transition: border-color .2s ease, transform .2s ease;
+}
+.store .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.store .thumb:hover { border-color: var(--sky); transform: translateY(-2px); }
+.store .thumb.is-active { border-color: var(--navy); box-shadow: 0 6px 16px rgba(10, 27, 51, .16); }
+
+.store .pdp-info { min-width: 0; padding-top: 6px; }
+.store .pdp-info h1 {
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.4;
+  color: var(--navy); margin: 14px 0 12px; letter-spacing: -.01em;
+}
+.store .pdp-desc { color: #4A5B75; font-size: 1rem; line-height: 1.95; }
+.store .pdp-buy {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line);
+}
+.store .btn-buy { min-width: 260px; justify-content: center; }
+.store .pdp-note { color: var(--muted); font-size: .85rem; line-height: 1.9; margin-top: 14px; }
+.store .pdp-missing { text-align: center; padding-block: 60px 70px; }
+.store .pdp-missing h2 { color: var(--navy); font-size: 1.5rem; }
+.store .pdp-missing p { color: var(--muted); margin: 8px 0 22px; }
+.store .pdp-related { background: var(--bg); padding-block: 46px 54px; margin-top: 8px; }
+.store .pdp-related .section-head { margin-bottom: 26px; }
+
+@media (max-width: 900px) {
+  .store .pdp-grid { grid-template-columns: 1fr; gap: 26px; }
+  .store .gallery-arrow { display: none; }
+  .store .gallery-main { aspect-ratio: 1 / 1; }
+  .store .thumb { width: 64px; height: 64px; }
+  .store .pdp-buy { align-items: stretch; }
+  .store .btn-buy { width: 100%; min-width: 0; }
+  .store .pdp-info h1 { margin-top: 10px; }
+}
+
+/* ---------- إدارة صور المنتج في اللوحة ---------- */
+.admin-body .img-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px; margin-bottom: 4px;
+}
+.admin-body .img-item {
+  position: relative; border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; background: #F7F9FC; aspect-ratio: 1 / 1;
+}
+.admin-body .img-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.admin-body .img-item.is-main { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(10, 27, 51, .12); }
+.admin-body .img-badge {
+  position: absolute; top: 6px; inset-inline-start: 6px;
+  background: var(--yellow); color: var(--navy);
+  font-family: var(--font-head); font-size: .66rem; font-weight: 800;
+  padding: 2px 8px; border-radius: 999px;
+}
+.admin-body .img-item-actions {
+  position: absolute; inset-inline: 0; bottom: 0;
+  display: flex; justify-content: center; gap: 2px;
+  background: rgba(10, 27, 51, .76); padding: 4px;
+  opacity: 0; transition: opacity .18s ease;
+}
+.admin-body .img-item:hover .img-item-actions,
+.admin-body .img-item:focus-within .img-item-actions { opacity: 1; }
+.admin-body .img-item-actions button {
+  background: none; border: 0; color: #fff; cursor: pointer;
+  width: 24px; height: 22px; display: grid; place-items: center; padding: 0;
+  border-radius: 6px;
+}
+.admin-body .img-item-actions button:hover { background: rgba(255, 255, 255, .18); }
+.admin-body .img-item-actions button:disabled { opacity: .35; cursor: default; }
+.admin-body .img-item-actions svg { width: 14px; height: 14px; }
+.admin-body .img-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.admin-body .img-add input[type="url"] { flex: 1 1 200px; min-width: 0; }
+.admin-body .img-empty {
+  grid-column: 1 / -1; color: var(--muted); font-size: .88rem;
+  border: 1px dashed var(--line); border-radius: 12px; padding: 14px; text-align: center;
+}
+
+/* الجاليري: الصورة الكبيرة تفضل جوه الإطار بالظبط */
+.store .gallery-stage { position: relative; }
+.store .gallery-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.store .gallery-count { direction: ltr; unicode-bidi: isolate; }

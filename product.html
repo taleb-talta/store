@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة المنتج | متجر طالب تالتة</title>
+<meta name="description" content="تفاصيل المنتج وكل صوره في متجر طالب تالتة.">
+<meta name="theme-color" content="#0A1B33">
+<link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="store">
+
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="images/logo.webp" alt="طالب تالتة" width="54" height="54">
+      <span class="brand-text">
+        <strong>متجر طالب تالتة</strong>
+        <small>من منصة taleb-talta.online</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#products">المنتجات</a>
+      <a href="index.html#how">إزاي بنشتغل؟</a>
+      <a href="index.html#why">ليه من هنا؟</a>
+      <a class="nav-platform" href="https://taleb-talta.online" rel="noopener">المنصة الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pdp" id="pdpMain">
+
+  <div class="container">
+    <nav class="pdp-crumbs" aria-label="مسار التصفح">
+      <a href="index.html#products">المنتجات</a>
+      <span aria-hidden="true">/</span>
+      <span id="pdpCrumbCat"></span>
+    </nav>
+
+    <div class="pdp-grid">
+
+      <!-- الجاليري -->
+      <section class="pdp-gallery" aria-label="صور المنتج">
+        <div class="gallery-main" id="galleryMain">
+          <div class="gallery-stage" id="galleryStage">
+            <span class="gallery-empty" id="galleryEmpty">مفيش صورة للمنتج ده</span>
+          </div>
+          <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="الصورة السابقة" hidden>&#8250;</button>
+          <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="الصورة اللي بعدها" hidden>&#8249;</button>
+          <span class="gallery-count" id="galleryCount" hidden></span>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs" role="tablist" aria-label="كل صور المنتج"></div>
+      </section>
+
+      <!-- المعلومات -->
+      <section class="pdp-info">
+        <span class="tag" id="pdpCatTag"></span>
+        <h1 id="pdpName">…</h1>
+        <p class="pdp-desc" id="pdpDesc"></p>
+        <div class="pdp-buy">
+          <span class="price-note">السعر والتقييم في صفحة المنتج</span>
+          <a class="btn btn-primary btn-buy" id="pdpBuy" href="#" target="_blank" rel="sponsored noopener">
+            اشتري دلوقتي <span data-icon="external" class="ic-btn"></span>
+          </a>
+        </div>
+        <p class="pdp-note">الدفع والشحن والاسترجاع كلهم عند البائع — إحنا بنوصّلك للمصدر وخلاص.</p>
+      </section>
+    </div>
+
+    <!-- مفيش منتج -->
+    <div class="pdp-missing hidden" id="pdpMissing">
+      <h2>المنتج ده مش موجود</h2>
+      <p>يمكن اللينك قديم أو المنتج اتشال من المتجر.</p>
+      <a class="btn btn-primary" href="index.html#products">اتفرج على كل المنتجات</a>
+    </div>
+  </div>
+
+  <div class="disclosure-strip">
+    <div class="container">
+      <svg viewBox="0 0 24 24" class="ic-info" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8h.01M11 12h1v5h1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p><b>شفافية:</b> الروابط هنا روابط أفلييت (تسويق بالعمولة). لو اشتريت من خلالها، أمازون بتدفع للمنصة عمولة صغيرة <b>من غير ما تدفع مليم زيادة</b> — وبكده بتدعم استمرار المنصة مجانًا.</p>
+    </div>
+  </div>
+
+  <section class="pdp-related" id="relatedSection" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">من نفس القسم</span>
+        <h2>ممكن يعجبك كمان</h2>
+      </div>
+      <div class="grid" id="relatedGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="f-col f-about">
+      <div class="brand brand-footer">
+        <img class="brand-mark" src="images/logo.webp" alt="طالب تالتة" width="54" height="54">
+        <span class="brand-text"><strong>متجر طالب تالتة</strong><small>اختيارات مذاكرة لطلبة تالتة</small></span>
+      </div>
+      <p>متجر ترشيحات تابع لمنصة طالب تالتة التعليمية. مبييعناش ولا بنشحن — بنجمّع لك الأدوات المناسبة وبنوصّلك للمصدر تكمل من هناك.</p>
+    </div>
+    <div class="f-col">
+      <h4>الأقسام</h4>
+      <ul id="footerCats"></ul>
+    </div>
+    <div class="f-col">
+      <h4>روابط</h4>
+      <ul>
+        <li><a href="https://taleb-talta.online">منصة طالب تالتة</a></li>
+        <li><a href="index.html#products">كل المنتجات</a></li>
+        <li><a href="admin.html">لوحة التحكم</a></li>
+      </ul>
+    </div>
+    <div class="f-col f-disclosure">
+      <h4>إفصاح الأفلييت</h4>
+      <p>كمشارك في برنامج أمازون أسوشيتس، المنصة بتكسب عمولة من المشتريات المؤهلة اللي بتتم من خلال الروابط هنا، من غير أي تكلفة إضافية عليك.</p>
+    </div>
+  </div>
+  <div class="container footer-base">
+    <p>© متجر طالب تالتة — جزء من <a href="https://taleb-talta.online">taleb-talta.online</a></p>
+  </div>
+</footer>
+
+<div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="صورة المنتج">
+  <button class="lightbox-close" id="lightboxClose" aria-label="اقفل">&#215;</button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<script src="assets/icons.js?v=8"></script>
+<script src="assets/product.js?v=1"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=20">
 </head>
 <body class="admin-body">
 
@@ -99,19 +99,17 @@
             </div>
           </div>
           <div class="field">
-            <label for="fImgUrl">صورة المنتج (اختياري)</label>
-            <div class="img-field">
-              <div class="img-preview" id="imgPreview"><span>مفيش صورة</span></div>
-              <div class="img-controls">
-                <label class="btn btn-line file-btn" for="fImgFile">
-                  <span data-icon="plus"></span> ارفع صورة من جهازك
-                  <input type="file" id="fImgFile" accept="image/*" hidden>
-                </label>
-                <input type="url" id="fImgUrl" placeholder="أو الصق رابط صورة" dir="ltr">
-                <button class="btn btn-line" type="button" id="clearImgBtn">شيل الصورة</button>
-              </div>
+            <label>صور المنتج</label>
+            <div class="img-list" id="imgList"></div>
+            <div class="img-add">
+              <label class="btn btn-line file-btn" for="fImgFiles">
+                <span data-icon="plus"></span> ارفع صور من جهازك
+                <input type="file" id="fImgFiles" accept="image/*" multiple hidden>
+              </label>
+              <input type="url" id="fImgUrl" placeholder="أو الصق رابط صورة" dir="ltr">
+              <button class="btn btn-line" type="button" id="addImgUrlBtn">ضيف الصورة</button>
             </div>
-            <p class="hint">بنتصغّر الصورة تلقائيًا قبل الرفع عشان الموقع يفضل سريع. من غير صورة، المنتج بيظهر بأيقونة زي دلوقتي.</p>
+            <p class="hint">أول صورة هي الرئيسية اللي بتظهر في كارت المنتج. رتّب بالسهام وامسح بالسلة. بنصغّر الصور تلقائيًا قبل الرفع عشان الموقع يفضل سريع.</p>
           </div>
           <div class="field">
             <label>الأيقونة</label>
@@ -156,7 +154,7 @@
   </div>
 </div>
 
-<script src="assets/icons.js?v=6"></script>
-<script src="assets/admin.js?v=8"></script>
+<script src="assets/icons.js?v=8"></script>
+<script src="assets/admin.js?v=9"></script>
 </body>
 </html>

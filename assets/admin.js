@@ -18,7 +18,7 @@
     data: { settings: { affiliateTag: "" }, categories: [], products: [] },
     dirty: false,
     editingId: null,
-    formImg: emptyImg(),
+    formImages: [],
     pendingImages: {}
   };
 
@@ -255,8 +255,9 @@
     list.innerHTML = products.map(function (p, i) {
       var tile = TILE_VARIANTS[i % TILE_VARIANTS.length];
       var iconTile = '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>";
-      var thumb = '<span class="admin-thumb' + (p.img ? " has-img" : "") + '">' +
-        (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : "") +
+      var firstImg = (Array.isArray(p.images) && p.images.length ? p.images[0] : p.img) || "";
+      var thumb = '<span class="admin-thumb' + (firstImg ? " has-img" : "") + '">' +
+        (firstImg ? '<img src="' + esc(firstImg) + '" alt="" loading="lazy">' : "") +
         iconTile + "</span>";
       return (
         '<div class="admin-item" data-id="' + esc(p.id) + '">' +
@@ -330,7 +331,7 @@
     $("fCat").value = p.cat || "";
     $("fUrl").value = p.url || "";
     $("fPlaceholder").checked = !!p.placeholder;
-    setFormImg(p.img || "");
+    setFormImages(Array.isArray(p.images) && p.images.length ? p.images : (p.img ? [p.img] : []));
     chosenIcon = p.icon || "tag";
     renderIconPicker();
     $("fName").focus();
@@ -346,7 +347,7 @@
     $("fCat").value = "";
     $("fUrl").value = "";
     $("fPlaceholder").checked = false;
-    setFormImg("");
+    setFormImages([]);
     chosenIcon = "tag";
     renderIconPicker();
   }
@@ -362,6 +363,7 @@
 
     var pid = state.editingId || ("p-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e4).toString(36));
 
+    var images = resolveImages(pid);
     var fields = {
       name: name,
       desc: $("fDesc").value.trim(),
@@ -369,7 +371,8 @@
       url: url,
       icon: chosenIcon,
       placeholder: $("fPlaceholder").checked,
-      img: resolveImageValue(pid)
+      images: images,
+      img: images[0] || ""
     };
 
     if (state.editingId) {
@@ -390,36 +393,112 @@
   }
 
   /* ---------- الصور ---------- */
-  function setFormImg(val) {
-    var v = String(val || "").trim();
-    state.formImg = v
-      ? { mode: "url", url: v, dataUrl: "", base64: "", ext: "jpg" }
-      : emptyImg();
-    if ($("fImgUrl")) $("fImgUrl").value = v;
-    renderImgPreview();
+  function imgEntry(src) {
+    return { mode: "url", url: String(src || ""), dataUrl: "", base64: "", ext: "jpg" };
   }
 
-  function renderImgPreview() {
-    var box = $("imgPreview");
+  function setFormImages(list) {
+    state.formImages = (Array.isArray(list) ? list : []).filter(Boolean).map(imgEntry);
+    renderImgList();
+  }
+
+  function renderImgList() {
+    var box = $("imgList");
     if (!box) return;
-    var src = state.formImg.mode === "pending" ? state.formImg.dataUrl
-      : state.formImg.mode === "url" ? state.formImg.url : "";
-    if (!src) { box.innerHTML = "<span>مفيش صورة</span>"; return; }
-    box.innerHTML = '<img src="' + esc(src) + '" alt="">';
-    box.querySelector("img").addEventListener("error", function () {
-      box.innerHTML = "<span>الصورة مش ظاهرة — اتأكد من الرابط</span>";
+    var list = state.formImages;
+    if (!list.length) {
+      box.innerHTML = '<p class="img-empty">مفيش صور لسه — ارفع صورة أو الصق رابط.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (im, i) {
+      var src = im.mode === "pending" ? im.dataUrl : im.url;
+      return '<div class="img-item' + (i === 0 ? " is-main" : "") + '" data-i="' + i + '">' +
+        (src ? '<img src="' + esc(src) + '" alt="">' : "") +
+        (i === 0 ? '<span class="img-badge">رئيسية</span>' : "") +
+        '<div class="img-item-actions">' +
+          '<button type="button" data-act="prev" title="قدّمها" ' + (i === 0 ? "disabled" : "") + ">" + iconSVG("up") + "</button>" +
+          '<button type="button" data-act="next" title="أخّرها" ' + (i === list.length - 1 ? "disabled" : "") + ">" + iconSVG("down") + "</button>" +
+          '<button type="button" data-act="main" title="خليها الرئيسية" ' + (i === 0 ? "disabled" : "") + ">" + iconSVG("star") + "</button>" +
+          '<button type="button" data-act="del" title="امسحها">' + iconSVG("trash") + "</button>" +
+        "</div></div>";
+    }).join("");
+    box.querySelectorAll(".img-item").forEach(function (row) {
+      var i = parseInt(row.getAttribute("data-i"), 10);
+      row.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () { imgAction(i, b.getAttribute("data-act")); });
+      });
     });
   }
 
-  function resolveImageValue(pid) {
-    var f = state.formImg;
-    if (f.mode === "pending" && f.base64) {
-      var path = "images/" + pid + "-" + Date.now().toString(36) + "." + f.ext;
-      state.pendingImages[path] = f.base64;
-      return path;
+  function imgAction(i, act) {
+    var arr = state.formImages;
+    if (!arr[i]) return;
+    if (act === "prev" && i > 0) {
+      var t = arr[i - 1]; arr[i - 1] = arr[i]; arr[i] = t;
+    } else if (act === "next" && i < arr.length - 1) {
+      var t2 = arr[i + 1]; arr[i + 1] = arr[i]; arr[i] = t2;
+    } else if (act === "main" && i > 0) {
+      var m = arr.splice(i, 1)[0]; arr.unshift(m);
+    } else if (act === "del") {
+      arr.splice(i, 1);
     }
-    if (f.mode === "url" && f.url) return f.url;
-    return "";
+    markDirty();
+    renderImgList();
+  }
+
+  /* قايمة الصور النهائية: مسارات للصور المرفوعة وروابط للباقي */
+  function resolveImages(pid) {
+    var out = [];
+    state.formImages.forEach(function (f, i) {
+      if (f.mode === "pending" && f.base64) {
+        var path = "images/" + pid + "-" + Date.now().toString(36) + "-" + i + "." + f.ext;
+        state.pendingImages[path] = f.base64;
+        out.push(path);
+      } else if (f.mode === "url" && f.url) {
+        out.push(f.url);
+      }
+    });
+    return out;
+  }
+
+  function addImgUrl() {
+    var v = $("fImgUrl").value.trim();
+    if (!v) return;
+    if (!/^https?:\/\//i.test(v) && !/^images\//.test(v)) {
+      alert("الرابط لازم يبدأ بـ https:// أو يكون مسار صورة جوه الموقع");
+      return;
+    }
+    state.formImages.push(imgEntry(v));
+    $("fImgUrl").value = "";
+    markDirty();
+    renderImgList();
+  }
+
+  function onImgFiles() {
+    var input = $("fImgFiles");
+    var files = Array.prototype.slice.call(input.files || []);
+    if (!files.length) return;
+    var good = files.filter(function (f) { return /^image\//.test(f.type); });
+    if (good.length !== files.length) alert("فيه ملفات مش صور — اترمت.");
+    if (!good.length) { input.value = ""; return; }
+    setStatus("بنصغّر الصور…");
+    var left = good.length;
+    good.forEach(function (f) {
+      if (f.size > 15 * 1024 * 1024) {
+        left--;
+        alert("فيه صورة أكبر من 15 ميجا — اترمت.");
+        if (!left) { input.value = ""; markDirty(); renderImgList(); }
+        return;
+      }
+      compressImage(f, function (dataUrl) {
+        state.formImages.push({
+          mode: "pending", url: "", dataUrl: dataUrl,
+          base64: dataUrl.split(",")[1], ext: "jpg"
+        });
+        left--;
+        if (!left) { input.value = ""; markDirty(); renderImgList(); }
+      });
+    });
   }
 
   /* بنصغّر الصورة على الجهاز قبل الرفع عشان الريبو والموقع يفضلوا خفاف */
@@ -462,25 +541,6 @@
     img.src = url;
   }
 
-  function onImgFile() {
-    var input = $("fImgFile");
-    var f = input.files && input.files[0];
-    if (!f) return;
-    if (!/^image\//.test(f.type)) { alert("الملف ده مش صورة. اختار صورة JPG أو PNG."); return; }
-    if (f.size > 15 * 1024 * 1024) { alert("الصورة كبيرة أوي (أكبر من 15 ميجا). اختار صورة أصغر."); return; }
-    setStatus("بنصغّر الصورة…");
-    compressImage(f, function (dataUrl) {
-      input.value = "";
-      state.formImg = {
-        mode: "pending", url: "", dataUrl: dataUrl,
-        base64: dataUrl.split(",")[1], ext: "jpg"
-      };
-      $("fImgUrl").value = "";
-      renderImgPreview();
-      markDirty();
-    });
-  }
-
   /* ---------- ربط الأحداث ---------- */
   function bind() {
     $("saveTokenBtn").addEventListener("click", function () {
@@ -517,24 +577,10 @@
       renderList();
     });
 
-    $("fImgFile").addEventListener("change", onImgFile);
-
-    $("fImgUrl").addEventListener("input", function () {
-      var v = this.value.trim();
-      if (!v) {
-        if (state.formImg.mode === "url") { state.formImg = emptyImg(); renderImgPreview(); }
-        return;
-      }
-      state.formImg = { mode: "url", url: v, dataUrl: "", base64: "", ext: "jpg" };
-      renderImgPreview();
-      markDirty();
-    });
-
-    $("clearImgBtn").addEventListener("click", function () {
-      state.formImg = emptyImg();
-      $("fImgUrl").value = "";
-      renderImgPreview();
-      markDirty();
+    $("fImgFiles").addEventListener("change", onImgFiles);
+    $("addImgUrlBtn").addEventListener("click", addImgUrl);
+    $("fImgUrl").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); addImgUrl(); }
     });
 
     $("tagInput").addEventListener("input", markDirty);
@@ -543,7 +589,7 @@
   /* ---------- تشغيل ---------- */
   hydrateIcons(document);
   bind();
-  renderImgPreview();
+  renderImgList();
   if (state.token) {
     loadData();
   } else {

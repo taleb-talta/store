@@ -26,6 +26,18 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  /* صور المنتج: images أولًا، وبعدها img القديمة (ترحيل) */
+  function productImages(p) {
+    var arr = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+    if (!arr.length && p.img) arr = [p.img];
+    return arr;
+  }
+
+  /* لينك صفحة المنتج — بالـ slug لو موجود، وإلا بالمعرّف */
+  function pdpUrl(p) {
+    return "product.html?p=" + encodeURIComponent(p.slug || p.id);
+  }
+
   function categories() {
     var seen = [];
     state.products.forEach(function (p) {
@@ -78,30 +90,32 @@
     var grid = document.getElementById("productGrid");
     var list = filtered();
     document.getElementById("emptyState").hidden = list.length > 0;
-    var tag = state.settings.affiliateTag || "";
 
     grid.innerHTML = list.map(function (p, i) {
       var tile = TILE_VARIANTS[i % TILE_VARIANTS.length];
-      var url = buildAffiliateUrl(p.url, tag);
+      var href = pdpUrl(p);
+      var first = productImages(p)[0] || "";
       var badge = p.placeholder
         ? '<span class="badge badge-demo">منتج تجريبي</span>'
         : "";
-      var media = p.img
-        ? '<div class="card-media"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></div>'
+      var media = first
+        ? '<a class="card-media-link" href="' + esc(href) + '" tabindex="-1" aria-hidden="true">' +
+            '<div class="card-media"><img src="' + esc(first) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></div>' +
+          "</a>"
         : "";
       return (
-        '<article class="card reveal" style="--rv-delay:" + Math.min(i, 6) * 45 + "ms">' +
-          '<div class="card-top' + (p.img ? " has-img" : "") + '">' +
+        '<article class="card reveal" style="--rv-delay:' + Math.min(i, 6) * 45 + 'ms">' +
+          '<div class="card-top' + (first ? " has-img" : "") + '">' +
             media +
             '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>" +
             badge +
           "</div>" +
           '<span class="card-cat">' + esc(p.cat) + "</span>" +
-          "<h3>" + esc(p.name) + "</h3>" +
+          '<h3><a href="' + esc(href) + '">' + esc(p.name) + "</a></h3>" +
           "<p>" + esc(p.desc) + "</p>" +
           '<div class="card-foot">' +
             '<span class="price-note">السعر والتقييم في صفحة المنتج</span>' +
-            '<a class="btn btn-card" href="' + esc(url) + '" target="_blank" rel="sponsored noopener">' +
+            '<a class="btn btn-card" href="' + esc(href) + '">' +
               "اشتري دلوقتي " + iconSVG("external", "ic-btn") +
             "</a>" +
           "</div>" +
@@ -113,9 +127,12 @@
       img.addEventListener("error", function () {
         var top = img.closest(".card-top");
         if (top) top.classList.remove("has-img");
-        img.remove();
+        var link = img.closest(".card-media-link");
+        if (link) link.remove(); else img.remove();
       });
-      img.addEventListener("click", function () {
+      img.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
         openLightbox(img.getAttribute("src"), img.getAttribute("alt"));
       });
     });
