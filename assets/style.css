@@ -589,8 +589,6 @@ textarea { resize: vertical; min-height: 74px; }
 }
 
 :root {
-  --font-head: 'Alexandria', system-ui, sans-serif;
-  --font-body: 'Alexandria', system-ui, sans-serif;
   --ink: #12213A;
   --muted: #4A5B75;
   --cream: #FBF7EF;
@@ -598,7 +596,9 @@ textarea { resize: vertical; min-height: 74px; }
   --line: #E7E2D6;
 }
 
-body {
+.store {
+  --font-head: 'Alexandria', system-ui, sans-serif;
+  --font-body: 'Alexandria', system-ui, sans-serif;
   font-family: var(--font-body);
   font-size: 1.03rem;
   line-height: 1.95;
@@ -607,14 +607,14 @@ body {
   letter-spacing: 0;
 }
 
-h1, h2, h3, h4, .brand-text strong, .btn, .tag, .hero-pill {
+.store h1, .store h2, .store h3, .store h4, .store .brand-text strong, .store .btn, .store .tag {
   font-family: var(--font-head);
   letter-spacing: 0;
 }
 
-h1 { font-weight: 800; line-height: 1.14; }
-h2 { font-weight: 800; line-height: 1.2; }
-h3 { font-weight: 700; line-height: 1.35; }
+.store h1 { font-weight: 800; line-height: 1.14; }
+.store h2 { font-weight: 800; line-height: 1.2; }
+.store h3 { font-weight: 700; line-height: 1.35; }
 
 .site-header { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .brand-text strong { font-weight: 800; letter-spacing: 0; }
