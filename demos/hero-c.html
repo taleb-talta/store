@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر طالب تالتة — اتجاه المنتجات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1B33;--royal:#1E56C8;--sky:#3FA9F5;--yellow:#FFC93C;--white:#fff;
+--fh:"Cairo",sans-serif;--fb:"Tajawal",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{font-family:var(--fb);color:var(--navy);overflow-x:hidden;background:#EAF4FF}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
+background:radial-gradient(1100px 700px at 50% -10%,#FFFFFF 0%,#E8F3FF 45%,#D9EAFF 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none}
+.b1{width:420px;height:420px;background:#9FD3FF;top:-120px;right:-80px;animation:bob 12s ease-in-out infinite alternate}
+.b2{width:380px;height:380px;background:#FFE49A;bottom:-120px;left:-90px;animation:bob 15s 1s ease-in-out infinite alternate-reverse}
+@keyframes bob{to{transform:translate3d(-40px,50px,0) scale(1.12)}}
+.top{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;
+padding:22px clamp(18px,5vw,64px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--fh);font-weight:900;font-size:19px}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--sky),var(--royal));
+display:grid;place-items:center;box-shadow:0 8px 22px rgba(30,86,200,.3)}
+.top nav{display:flex;gap:26px;font-size:15px;color:#3D557A}
+@media(max-width:820px){.top nav{display:none}}
+.stagewrap{position:relative;flex:1;display:grid;grid-template-rows:auto 1fr auto;z-index:5;
+padding:0 clamp(16px,4vw,48px) 10px;max-width:1360px;margin:0 auto;width:100%}
+.head{text-align:center;padding-top:clamp(4px,2vw,22px)}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:8px 18px;
+font-size:13px;font-weight:800;color:var(--royal);box-shadow:0 10px 26px rgba(30,86,200,.13);
+opacity:0;transform:translateY(-10px);animation:drop .7s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+h1{font-family:var(--fh);font-weight:900;font-size:clamp(32px,4.6vw,62px);line-height:1.08;letter-spacing:-1px;
+margin:16px auto 0;max-width:20ch}
+h1 span{display:inline-block;opacity:0;transform:translateY(22px) rotate(-2deg);animation:pop .8s cubic-bezier(.2,1.2,.3,1) forwards}
+h1 span:nth-child(1){animation-delay:.18s}
+h1 span:nth-child(2){animation-delay:.30s}
+h1 span:nth-child(3){animation-delay:.42s}
+h1 em{font-style:normal;color:var(--royal)}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes drop{to{opacity:1;transform:none}}
+.sub{margin:14px auto 0;max-width:46ch;font-size:clamp(14.5px,1.3vw,17px);color:#4C6386;line-height:1.8;
+opacity:0;animation:pop .9s .55s cubic-bezier(.2,.7,.2,1) forwards}
+.orbit{position:relative;margin:auto;width:100%;height:100%;min-height:300px;padding-bottom:6px}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:1;
+display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.coremark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px;
+background:linear-gradient(150deg,#BFE2FF,#8FC5F7);box-shadow:0 14px 30px rgba(30,86,200,.18)}
+.core b{font-family:var(--fh);font-size:15px;color:var(--navy)}
+.core small{font-size:11.5px;color:#5A6B87}
+.card{position:absolute;left:0;top:0;width:clamp(96px,9.6vw,134px);margin:0;border-radius:18px;overflow:hidden;
+background:#fff;box-shadow:0 24px 50px rgba(16,50,110,.18);will-change:transform;cursor:pointer;
+transform:translate3d(-50%,-50%,0)}
+.card img{width:100%;height:clamp(66px,7.6vw,96px);object-fit:cover;display:block}
+.card b{display:block;font-family:var(--fh);font-size:11.5px;padding:8px 9px 2px;line-height:1.35;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card i{display:block;font-style:normal;font-size:10.5px;color:#5A6B87;padding:0 9px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card::after{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid transparent;transition:border-color .3s}
+.card:hover::after{border-color:var(--yellow)}
+.cta{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:14px 0 6px;
+opacity:0;transform:translateY(16px);animation:pop .9s .8s cubic-bezier(.2,.7,.2,1) forwards;z-index:6}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:15px;font-family:var(--fh);
+font-weight:800;font-size:16px;text-decoration:none;transition:transform .22s,box-shadow .22s}
+.btn-y{background:linear-gradient(140deg,#FFD968,var(--yellow));color:#201700;box-shadow:0 16px 34px rgba(255,201,60,.35)}
+.btn-y:hover{transform:translateY(-3px) scale(1.02)}
+.btn-w{background:#fff;color:var(--navy);box-shadow:0 12px 28px rgba(16,50,110,.14)}
+.btn-w:hover{transform:translateY(-3px)}
+.disc{padding:14px 18px;text-align:center;font-size:12.5px;color:#5D7191;background:#DCEBFB;line-height:1.7}
+.disc b{color:#33465F}
+@media(max-width:640px){.card{width:112px}.card img{height:74px}.card b{font-size:11px;padding:8px 9px 2px}
+.card i{font-size:10px;padding:0 9px 9px}.orbit{min-height:290px}.btn{padding:14px 22px;font-size:15px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <header class="top">
+    <div class="brand"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="4" fill="#0A1B33" opacity=".22"/><path d="M7 9h10M7 12h10M7 15h6" stroke="#0A1B33" stroke-width="2" stroke-linecap="round"/></svg></span> متجر طالب تالتة</div>
+    <nav><span>المنتجات</span><span>إزاي بيشتغل</span><span>ليه من هنا</span></nav>
+  </header>
+
+  <div class="stagewrap">
+    <div class="head">
+      <span class="pill"><i></i> كل حاجة في مكان واحد</span>
+      <h1><span>أدوات</span> <span>بتلف حواليك،</span> <span><em>تختار منها</em></span></h1>
+      <p class="sub">دوس على أي أداة تشوف تفاصيلها، أو اتفرج على المتجر كله. مختارة لطلبة تالتة ثانوي، قطعة قطعة.</p>
+    </div>
+
+    <div class="orbit" id="orbit">
+      <div class="core"><span class="coremark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="4" fill="#0A1B33" opacity=".2"/><path d="M7 9h10M7 12h10M7 15h6" stroke="#0A1B33" stroke-width="2" stroke-linecap="round"/></svg></span><b>12 أداة مختارة</b><small>6 أقسام</small></div>
+      <div class="ring" id="ring"></div>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-y" href="#products">اتفرج على المنتجات</a>
+      <a class="btn btn-w" href="#how">إزاي بيشتغل؟</a>
+    </div>
+  </div>
+</section>
+<p class="disc"><b>شفافية:</b> الروابط هنا روابط أفلييت (تسويق بالعمولة). لو اشتريت من خلالها، أمازون بتدفع للمنصة عمولة صغيرة <b>من غير ما تدفع مليم زيادة</b> — وبكده بتدعم استمرار المنصة مجانًا.</p>
+
+<script>
+var items=[
+ {n:"آلة حاسبة علمية",d:"أساسية لكل امتحان",img:"../images/demo-calculator.jpg"},
+ {n:"سماعات تركيز",d:"عزل عن أي دوشة",img:"../images/demo-headphones.jpg"},
+ {n:"لمبة مكتب LED",d:"إضاءة مريحة",img:"../images/demo-lamp.jpg"},
+ {n:"طقم أقلام ملونة",d:"تلخيص ومراجعة",img:"../images/demo-02-mxa6o6cv.jpg"},
+ {n:"كشكول ملخصات",d:"تنظيم المراجعة",img:"../images/demo-02-mxa6o6cv.jpg"},
+ {n:"منظم مكتب",d:"كل حاجة في مكانها",img:"../images/demo-lamp.jpg"}
+];
+var ring=document.getElementById("ring"), orbit=document.getElementById("orbit");
+var cards=[];
+items.forEach(function(it,i){
+  var d=document.createElement("div");
+  d.className="card";
+  d.innerHTML='<img src="'+it.img+'" alt="'+it.n+'" loading="lazy"><b>'+it.n+'</b><i>'+it.d+'</i>';
+  ring.appendChild(d);
+  cards.push({el:d, a: (Math.PI*2/items.length)*i, lift:0, base:1});
+  d.addEventListener("pointerenter",function(){cards[i].lift=1;});
+  d.addEventListener("pointerleave",function(){cards[i].lift=0;});
+});
+var angle=0, speed=0.0042, last=performance.now();
+function frame(now){
+  var dt=Math.min(40, now-last); last=now;
+  angle += speed*dt;
+  var w=orbit.clientWidth, h=orbit.clientHeight;
+  var rx=Math.min(w*0.27, 330), ry=Math.min(h*0.21, 128);
+  cards.forEach(function(c){
+    var a=c.a+angle;
+    var x=Math.cos(a)*rx, y=Math.sin(a)*ry*0.72;
+    var depth=(Math.sin(a)+1)/2;               /* 0 back .. 1 front */
+    var sc=0.72+depth*0.42+c.lift*0.12;
+    var op=0.55+depth*0.45;
+    c.el.style.transform="translate3d(calc(-50% + "+x.toFixed(1)+"px),calc(-50% + "+y.toFixed(1)+"px),0) scale("+sc.toFixed(3)+")";
+    c.el.style.opacity=op.toFixed(3);
+    c.el.style.zIndex=String(Math.round(depth*100));
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.addEventListener("pointermove",function(e){
+  var cx=window.innerWidth/2, cy=window.innerHeight/2;
+  speed=0.0042+((e.clientX-cx)/cx)*0.0035;
+});
+</script>
+</body>
+</html>
