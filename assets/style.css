@@ -636,15 +636,6 @@ textarea { resize: vertical; min-height: 74px; }
 @media (max-width: 640px) {
   .store .brand-mark { width: 48px; height: 48px; border-radius: 13px; }
 }
-.store .disclosure-strip {
-  border-top: 0;
-}
-.store .disclosure-strip .container { padding-block: 9px; }
-@media (max-width: 640px) {
-  .store .disclosure-strip p { font-size: .78rem; line-height: 1.7; }
-  .store .disclosure-strip .container { padding-block: 8px; gap: 8px; }
-  .store .ic-info { width: 18px; height: 18px; margin-top: 2px; }
-}
 .store .filter-bar-wrap {
   background: #FFFFFF;
   backdrop-filter: none; -webkit-backdrop-filter: none;
