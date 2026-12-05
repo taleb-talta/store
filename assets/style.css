@@ -616,7 +616,16 @@ textarea { resize: vertical; min-height: 74px; }
 .store h2 { font-weight: 800; line-height: 1.2; }
 .store h3 { font-weight: 700; line-height: 1.35; }
 
-.site-header { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.store .site-header {
+  background: #FFFFFF;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(10,27,51,.06);
+}
+.store .filter-bar-wrap {
+  background: #FFFFFF;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
 .brand-text strong { font-weight: 800; letter-spacing: 0; }
 .brand-text small { font-weight: 400; color: var(--muted); }
 .main-nav a { font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: #33465F; }
