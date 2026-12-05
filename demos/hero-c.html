@@ -45,7 +45,9 @@ h1 em{font-style:normal;color:var(--royal)}
 opacity:0;animation:pop .9s .55s cubic-bezier(.2,.7,.2,1) forwards}
 .orbit{position:relative;margin:auto;width:100%;height:100%;min-height:300px;padding-bottom:26px}
 .ring{position:absolute;left:50%;top:46%;width:0;height:0}
-.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:1;
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:200;
+background:radial-gradient(circle,rgba(255,255,255,.96) 42%,rgba(255,255,255,.82) 62%,rgba(255,255,255,0) 72%);
+border-radius:50%;width:210px;height:210px;justify-content:center;
 display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
 .coremark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px;
 background:linear-gradient(150deg,#BFE2FF,#8FC5F7);box-shadow:0 14px 30px rgba(30,86,200,.18)}
@@ -126,7 +128,7 @@ function frame(now){
   var dt=Math.min(40, now-last); last=now;
   angle += speed*dt;
   var w=orbit.clientWidth, h=orbit.clientHeight;
-  var rx=Math.min(w*0.26, 320), ry=Math.min(h*0.17, 104);
+  var rx=Math.min(w*0.30, 360), ry=Math.min(h*0.26, 150);
   cards.forEach(function(c){
     var a=c.a+angle;
     var x=Math.cos(a)*rx, y=Math.sin(a)*ry*0.72;
