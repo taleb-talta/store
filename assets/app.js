@@ -90,7 +90,7 @@
         ? '<div class="card-media"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></div>'
         : "";
       return (
-        '<article class="card reveal">' +
+        '<article class="card reveal" style="--rv-delay:" + Math.min(i, 6) * 45 + "ms">' +
           '<div class="card-top' + (p.img ? " has-img" : "") + '">' +
             media +
             '<span class="card-tile ' + tile + '">' + iconSVG(p.icon || "tag") + "</span>" +
@@ -195,6 +195,16 @@
         document.getElementById("emptyState").textContent = "حصلت مشكلة في تحميل المنتجات — حدّث الصفحة كمان شوية.";
       });
   }
+
+  /* ارتفاع الهيدر الفعلي — الفلاتر الثابتة بتقعد تحته بالظبط */
+  function syncHeaderHeight() {
+    var hd = document.querySelector('.site-header');
+    if (!hd) return;
+    document.documentElement.style.setProperty('--header-h', Math.round(hd.getBoundingClientRect().height) + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
   hydrateIcons(document);
   bindLightbox();
