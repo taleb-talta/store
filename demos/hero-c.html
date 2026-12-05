@@ -43,8 +43,8 @@ h1 em{font-style:normal;color:var(--royal)}
 @keyframes drop{to{opacity:1;transform:none}}
 .sub{margin:14px auto 0;max-width:46ch;font-size:clamp(14.5px,1.3vw,17px);color:#4C6386;line-height:1.8;
 opacity:0;animation:pop .9s .55s cubic-bezier(.2,.7,.2,1) forwards}
-.orbit{position:relative;margin:auto;width:100%;height:100%;min-height:300px;padding-bottom:6px}
-.ring{position:absolute;left:50%;top:50%;width:0;height:0}
+.orbit{position:relative;margin:auto;width:100%;height:100%;min-height:300px;padding-bottom:26px}
+.ring{position:absolute;left:50%;top:46%;width:0;height:0}
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:1;
 display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
 .coremark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px;
@@ -126,7 +126,7 @@ function frame(now){
   var dt=Math.min(40, now-last); last=now;
   angle += speed*dt;
   var w=orbit.clientWidth, h=orbit.clientHeight;
-  var rx=Math.min(w*0.27, 330), ry=Math.min(h*0.21, 128);
+  var rx=Math.min(w*0.26, 320), ry=Math.min(h*0.17, 104);
   cards.forEach(function(c){
     var a=c.a+angle;
     var x=Math.cos(a)*rx, y=Math.sin(a)*ry*0.72;
