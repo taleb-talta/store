@@ -1066,3 +1066,42 @@ textarea { resize: vertical; min-height: 74px; }
 .store .gallery-stage { position: relative; }
 .store .gallery-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .store .gallery-count { direction: ltr; unicode-bidi: isolate; }
+
+
+/* ==========================================================
+   v22 — تجميع الأقسام + شريط القفز + زرار كل المنتجات
+   ========================================================== */
+.store .cat-jump {
+  display: flex; gap: 8px; overflow-x: auto; padding-block: 4px 14px;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.store .cat-jump::-webkit-scrollbar { display: none; height: 0; }
+.store .cat-jump[hidden] { display: none; }
+.store .cat-jump a {
+  flex: 0 0 auto; white-space: nowrap; text-decoration: none;
+  font-weight: 700; font-size: .88rem; color: var(--navy);
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px;
+  transition: border-color .2s ease, color .2s ease;
+}
+.store .cat-jump a:hover { border-color: var(--royal); color: var(--royal); }
+.store .grid.is-grouped { display: block; }
+.store .cat-group { scroll-margin-top: calc(var(--header-h, 79px) + 14px); margin-top: 34px; }
+.store .cat-group:first-child { margin-top: 8px; }
+.store .cat-head {
+  color: var(--navy); font-size: 1.25rem; margin: 0 0 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.store .cat-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.store .cat-head small {
+  order: 2; font-size: .75rem; font-weight: 700; color: var(--navy);
+  background: #FFC93C; border-radius: 999px; padding: 2px 9px;
+}
+.store .cat-group .grid { gap: 24px; align-items: stretch; }
+@media (max-width: 640px) {
+  .store .cat-group .grid { gap: 16px; }
+  .store .cat-group { margin-top: 26px; }
+}
+.store #products, .store #how, .store #why { scroll-margin-top: calc(var(--header-h, 79px) + 8px); }
+.store .pdp-all { padding-block: 6px 46px; text-align: center; background: var(--bg); }
+.store .btn-all { min-width: 220px; justify-content: center; }
+@media (max-width: 640px) { .store .btn-all { width: 100%; min-width: 0; } }

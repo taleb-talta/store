@@ -154,6 +154,17 @@
     var list = state.all.filter(function (x) {
       return x.id !== p.id && x.cat === p.cat;
     }).slice(0, 4);
+    var tag = $("relatedTag");
+    if (list.length < 4) {
+      /* نكمّل الصف لـ٤ من أقسام تانية، كل قسم يدّي واحد الأول للتنويع */
+      var seen = {}; seen[p.cat] = true;
+      var others = state.all.filter(function (x) { return x.id !== p.id && x.cat !== p.cat; });
+      var pool = [];
+      others.forEach(function (x) { if (!seen[x.cat]) { seen[x.cat] = true; pool.push(x); } });
+      others.forEach(function (x) { if (pool.indexOf(x) === -1) pool.push(x); });
+      list = list.concat(pool.slice(0, 4 - list.length));
+      if (tag) tag.textContent = "مختارات ليك";
+    }
     if (!list.length) return;
 
     $("relatedSection").hidden = false;

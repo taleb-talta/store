@@ -86,12 +86,7 @@
     });
   }
 
-  function renderGrid() {
-    var grid = document.getElementById("productGrid");
-    var list = filtered();
-    document.getElementById("emptyState").hidden = list.length > 0;
-
-    grid.innerHTML = list.map(function (p, i) {
+  function cardHtml(p, i) {
       var tile = TILE_VARIANTS[i % TILE_VARIANTS.length];
       var href = pdpUrl(p);
       var first = productImages(p)[0] || "";
@@ -121,7 +116,38 @@
           "</div>" +
         "</article>"
       );
-    }).join("");
+    }
+
+  function renderGrid() {
+    var grid = document.getElementById("productGrid");
+    var list = filtered();
+    document.getElementById("emptyState").hidden = list.length > 0;
+
+    var grouped = state.activeCat === "الكل" && !state.query.trim() && list.length > 0;
+    var jump = document.getElementById("catJump");
+    grid.classList.toggle("is-grouped", grouped);
+    if (grouped) {
+      var cats = categories(), n = 0, html = "", links = "";
+      cats.forEach(function (c, ci) {
+        var items = list.filter(function (p) { return p.cat === c; });
+        if (!items.length) return;
+        html += '<section class="cat-group" id="cat-' + ci + '"><h3 class="cat-head">' + esc(c) +
+          ' <small>' + items.length + '</small></h3><div class="grid">' +
+          items.map(function (p) { return cardHtml(p, n++); }).join("") + "</div></section>";
+        links += '<a href="#cat-' + ci + '">' + esc(c) + "</a>";
+      });
+      var rest = list.filter(function (p) { return !p.cat; });
+      if (rest.length) {
+        html += '<section class="cat-group" id="cat-other"><h3 class="cat-head">أخرى</h3><div class="grid">' +
+          rest.map(function (p) { return cardHtml(p, n++); }).join("") + "</div></section>";
+        links += '<a href="#cat-other">أخرى</a>';
+      }
+      grid.innerHTML = html;
+      if (jump) { jump.innerHTML = links; jump.hidden = false; }
+    } else {
+      grid.innerHTML = list.map(cardHtml).join("");
+      if (jump) { jump.hidden = true; jump.innerHTML = ""; }
+    }
 
     grid.querySelectorAll(".card-media img").forEach(function (img) {
       img.addEventListener("error", function () {

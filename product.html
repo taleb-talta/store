@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=22">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="store">
@@ -92,12 +92,18 @@
   <section class="pdp-related" id="relatedSection" hidden>
     <div class="container">
       <div class="section-head reveal">
-        <span class="tag">من نفس القسم</span>
+        <span class="tag" id="relatedTag">من نفس القسم</span>
         <h2>ممكن يعجبك كمان</h2>
       </div>
       <div class="grid" id="relatedGrid"></div>
     </div>
   </section>
+
+  <div class="pdp-all">
+    <div class="container">
+      <a class="btn btn-primary btn-all" href="index.html#products">كل المنتجات</a>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -137,6 +143,6 @@
 </div>
 
 <script src="assets/icons.js?v=8"></script>
-<script src="assets/product.js?v=2"></script>
+<script src="assets/product.js?v=3"></script>
 </body>
 </html>
